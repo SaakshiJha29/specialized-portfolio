@@ -1,0 +1,55 @@
+.border-glow-card {
+  position: relative;
+  border-radius: var(--border-radius);
+  padding: var(--glow-padding);
+  background-color: var(--card-bg);
+  overflow: hidden;
+  display: flex;
+}
+
+.border-glow-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--border-radius);
+  background: 
+    var(--gradient-one),
+    var(--gradient-two),
+    var(--gradient-three),
+    var(--gradient-four),
+    var(--gradient-five),
+    var(--gradient-six),
+    var(--gradient-seven),
+    var(--gradient-base);
+  opacity: 1;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.edge-light {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200%;
+  height: 200%;
+  transform: translate(-50%, -50%);
+  background: conic-gradient(
+    from var(--cursor-angle, 0deg) at 50% 50%,
+    transparent 0deg,
+    var(--glow-color, rgba(255,255,255,0.8)) calc(var(--cone-spread, 25) * 1deg),
+    transparent calc(var(--cone-spread, 25) * 2deg)
+  );
+  opacity: calc(var(--edge-proximity, 0) / 100);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.border-glow-inner {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--border-radius) - var(--glow-padding));
+  background-color: var(--card-bg);
+  overflow: hidden;
+}
